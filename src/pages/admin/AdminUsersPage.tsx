@@ -1,0 +1,1 @@
+export default function AdminUsersPage() { return <div className="animate-fade-in"><h1 className="text-xl font-bold mb-4" style={{ color: 'rgb(var(--color-text))' }}>Manage Users</h1><p className="text-sm" style={{ color: 'rgb(var(--color-text-secondary))' }}>User management coming in Phase 4.</p></div> }

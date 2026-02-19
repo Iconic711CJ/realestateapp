@@ -1,0 +1,1 @@
+export default function AdminReportsPage() { return <div className="animate-fade-in"><h1 className="text-xl font-bold mb-4" style={{ color: 'rgb(var(--color-text))' }}>Reports</h1><p className="text-sm" style={{ color: 'rgb(var(--color-text-secondary))' }}>Report management coming in Phase 4.</p></div> }

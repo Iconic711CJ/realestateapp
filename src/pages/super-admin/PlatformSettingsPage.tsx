@@ -1,0 +1,1 @@
+export default function PlatformSettingsPage() { return <div className="animate-fade-in"><h1 className="text-xl font-bold mb-4" style={{ color: 'rgb(var(--color-text))' }}>Platform Settings</h1><p className="text-sm" style={{ color: 'rgb(var(--color-text-secondary))' }}>Platform configuration coming in Phase 5.</p></div> }
