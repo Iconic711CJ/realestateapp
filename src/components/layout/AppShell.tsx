@@ -22,10 +22,12 @@ export function AppShell() {
             {!isMobile && (
                 <>
                     <DesktopSidebar />
-                    <div className="flex flex-col min-h-screen">
+                    <div className="flex flex-col min-h-screen relative">
                         <TopHeader />
-                        <main className="flex-1 p-6 pt-2 overflow-x-hidden">
-                            <Outlet />
+                        <main className="flex-1 overflow-x-hidden bg-[rgb(var(--color-bg-secondary))] px-8 py-10 lg:px-12">
+                            <div className="max-w-6xl mx-auto w-full">
+                                <Outlet />
+                            </div>
                         </main>
                     </div>
                 </>
@@ -33,15 +35,12 @@ export function AppShell() {
 
             {/* Mobile Layout */}
             {isMobile && (
-                <div className="flex flex-col min-h-screen">
+                <div className="flex flex-col min-h-screen bg-[rgb(var(--color-bg-secondary))] pb-[var(--bottom-nav-height)]">
                     <TopHeader />
-                    <main
-                        className="flex-1 px-4 pt-2 overflow-x-hidden"
-                        style={{
-                            paddingBottom: 'calc(var(--bottom-nav-height) + 1.5rem)',
-                        }}
-                    >
-                        <Outlet />
+                    <main className="flex-1 overflow-x-hidden px-5 py-8">
+                        <div className="max-w-md mx-auto">
+                            <Outlet />
+                        </div>
                     </main>
                     <BottomNav />
                 </div>

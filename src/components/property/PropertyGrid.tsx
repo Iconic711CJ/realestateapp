@@ -36,10 +36,10 @@ export function PropertyGrid({
 
     if (properties.length === 0) {
         return (
-            <div className="flex flex-col items-center justify-center py-20 text-center">
-                <div className="rounded-full bg-zinc-100 p-6 dark:bg-zinc-800">
+            <div className="flex flex-col items-center justify-center py-20 text-center border-2 border-dashed border-[rgb(var(--color-border))] bg-[rgb(var(--color-bg-secondary))]">
+                <div className="border border-[rgb(var(--color-border))] bg-white p-6 dark:bg-[rgb(var(--color-surface))]">
                     <svg
-                        className="h-10 w-10 text-zinc-400"
+                        className="h-10 w-10 text-[rgb(var(--color-primary))]"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -52,11 +52,11 @@ export function PropertyGrid({
                         />
                     </svg>
                 </div>
-                <h3 className="mt-4 text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+                <h3 className="mt-6 text-xl font-black text-zinc-900 dark:text-zinc-50 uppercase tracking-tight">
                     {emptyMessage}
                 </h3>
-                <p className="mt-1 text-sm text-zinc-500">
-                    Try adjusting your filters or searching in a different area.
+                <p className="mt-2 text-sm font-bold text-zinc-500 uppercase tracking-widest">
+                    Adjust filters or expand your search area.
                 </p>
             </div>
         )

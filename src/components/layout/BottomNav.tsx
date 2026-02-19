@@ -28,13 +28,12 @@ export function BottomNav() {
 
     return (
         <nav
-            className="fixed bottom-0 left-0 right-0 z-50 glass-strong safe-bottom"
+            className="fixed bottom-0 left-0 right-0 z-50 glass-premium safe-bottom"
             style={{
                 height: 'var(--bottom-nav-height)',
-                borderTop: '1px solid rgba(var(--color-border), 0.3)',
             }}
         >
-            <div className="flex items-center justify-around h-full max-w-lg mx-auto px-2">
+            <div className="flex items-center justify-around h-full max-w-lg mx-auto px-4">
                 {filteredTabs.map(({ path, label, Icon }) => {
                     const isActive = location.pathname === path ||
                         (path === ROUTES.MESSAGES && location.pathname.startsWith('/messages'))
@@ -45,22 +44,21 @@ export function BottomNav() {
                             key={path}
                             onClick={() => navigate(path)}
                             className={cn(
-                                'flex flex-col items-center justify-center gap-0.5 flex-1 py-2 rounded-xl transition-all duration-200',
-                                isActive ? 'scale-105' : 'opacity-60 hover:opacity-80'
+                                'flex flex-col items-center justify-center gap-1.5 flex-1 py-2 transition-all duration-300 relative',
+                                isActive ? 'text-[rgb(var(--color-primary-light))]' : 'text-slate-400 hover:text-slate-600'
                             )}
-                            style={{
-                                color: isActive ? 'rgb(var(--color-primary))' : 'rgb(var(--color-text-secondary))',
-                            }}
                         >
+                            {isActive && (
+                                <div className="absolute top-0 w-8 h-1 bg-[rgb(var(--color-primary-light))] rounded-b-full shadow-[0_0_12px_rgba(59,130,246,0.5)] transition-all duration-300" />
+                            )}
                             <div className="relative">
                                 <Icon
-                                    size={22}
+                                    size={24}
                                     strokeWidth={isActive ? 2.5 : 2}
-                                    fill={isActive && (path === ROUTES.HOME || path === ROUTES.SAVED) ? 'currentColor' : 'none'}
                                 />
                                 {showBadge && (
                                     <span
-                                        className="absolute -top-1.5 -right-2 min-w-[18px] h-[18px] flex items-center justify-center text-[10px] font-bold rounded-full px-1"
+                                        className="absolute -top-1 -right-2 min-w-[18px] h-[18px] flex items-center justify-center text-[10px] font-black rounded-full px-1 shadow-sm"
                                         style={{
                                             background: 'rgb(var(--color-error))',
                                             color: 'rgb(var(--color-text-inverse))',
@@ -70,13 +68,7 @@ export function BottomNav() {
                                     </span>
                                 )}
                             </div>
-                            <span className="text-[10px] font-medium leading-tight">{label}</span>
-                            {isActive && (
-                                <div
-                                    className="w-1 h-1 rounded-full mt-0.5"
-                                    style={{ background: 'rgb(var(--color-primary))' }}
-                                />
-                            )}
+                            <span className="text-[10px] font-bold uppercase tracking-widest leading-none">{label}</span>
                         </button>
                     )
                 })}

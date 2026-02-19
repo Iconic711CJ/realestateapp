@@ -67,64 +67,62 @@ export function DesktopSidebar() {
 
     return (
         <aside
-            className="h-screen sticky top-0 flex flex-col transition-all duration-300 z-40 overflow-hidden"
+            className="h-screen sticky top-0 flex flex-col transition-all duration-300 z-40 overflow-hidden bg-[rgb(var(--color-primary-dark))] shadow-[4px_0_24px_rgba(0,0,0,0.2)]"
             style={{
                 width: isSidebarCollapsed ? 'var(--sidebar-collapsed-width)' : 'var(--sidebar-width)',
-                background: 'rgb(var(--color-surface))',
-                borderRight: '1px solid rgb(var(--color-border))',
             }}
         >
-            {/* Logo */}
+            {/* Logo area */}
             <div
-                className="flex items-center gap-3 px-4 shrink-0"
-                style={{ height: 'var(--header-height)', borderBottom: '1px solid rgb(var(--color-border))' }}
+                className="flex items-center gap-4 px-6 shrink-0"
+                style={{ height: 'var(--header-height)' }}
             >
                 <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 gradient-primary"
+                    className="w-10 h-10 flex items-center justify-center shrink-0 premium-gradient rounded-xl shadow-lg shadow-blue-500/20"
                 >
-                    <Building2 size={18} color="white" />
+                    <Building2 size={22} color="white" strokeWidth={2} />
                 </div>
                 {!isSidebarCollapsed && (
-                    <span className="font-bold text-lg gradient-text">RealEstate</span>
+                    <span className="font-extrabold text-2xl tracking-tighter text-white">Real<span className="text-[rgb(var(--color-accent))]">Estate</span></span>
                 )}
             </div>
 
             {/* Nav Items */}
-            <nav className="flex-1 overflow-y-auto py-3 px-2 no-scrollbar">
+            <nav className="flex-1 overflow-y-auto py-8 px-3 no-scrollbar space-y-1">
                 {filteredItems.map((item) => {
                     const isActive = location.pathname === item.path
                     const showSection = item.section && item.section !== lastSection
                     if (item.section) lastSection = item.section
 
                     return (
-                        <div key={item.path}>
+                        <div key={item.path} className="space-y-2">
                             {showSection && !isSidebarCollapsed && (
                                 <div
-                                    className="text-[11px] font-semibold uppercase tracking-wider px-3 pt-4 pb-1"
-                                    style={{ color: 'rgb(var(--color-text-tertiary))' }}
+                                    className="text-[11px] font-black uppercase tracking-[0.2em] px-4 pt-6 pb-2 text-slate-400/60"
                                 >
                                     {item.section}
                                 </div>
                             )}
                             {showSection && isSidebarCollapsed && (
-                                <div className="my-2 mx-2 border-t" style={{ borderColor: 'rgb(var(--color-border))' }} />
+                                <div className="my-4 mx-4 border-t border-slate-700/50" />
                             )}
                             <button
                                 onClick={() => navigate(item.path)}
                                 className={cn(
-                                    'w-full flex items-center gap-3 rounded-lg transition-all duration-200 mb-0.5',
-                                    isSidebarCollapsed ? 'justify-center p-3' : 'px-3 py-2.5',
-                                    isActive ? 'font-medium' : 'hover:opacity-80'
+                                    'w-full flex items-center gap-4 transition-all duration-300 rounded-xl group relative',
+                                    isSidebarCollapsed ? 'justify-center p-4' : 'px-4 py-3.5',
+                                    isActive
+                                        ? 'bg-white/10 text-white font-bold shadow-lg'
+                                        : 'text-slate-400 hover:bg-white/5 hover:text-white'
                                 )}
-                                style={{
-                                    background: isActive ? 'rgba(var(--color-primary), 0.1)' : 'transparent',
-                                    color: isActive ? 'rgb(var(--color-primary))' : 'rgb(var(--color-text-secondary))',
-                                }}
                                 title={isSidebarCollapsed ? item.label : undefined}
                             >
-                                <item.icon size={20} strokeWidth={isActive ? 2.5 : 2} />
+                                {isActive && (
+                                    <div className="absolute left-0 w-1 h-6 bg-[rgb(var(--color-primary-light))] rounded-r-full shadow-[0_0_12px_rgba(59,130,246,0.5)]" />
+                                )}
+                                <item.icon size={isActive ? 20 : 18} strokeWidth={2} className={cn("transition-transform duration-300", isActive && "scale-110")} />
                                 {!isSidebarCollapsed && (
-                                    <span className="text-sm">{item.label}</span>
+                                    <span className="text-sm tracking-tight">{item.label}</span>
                                 )}
                             </button>
                         </div>
@@ -133,7 +131,7 @@ export function DesktopSidebar() {
             </nav>
 
             {/* Bottom area */}
-            <div className="shrink-0 p-2 border-t" style={{ borderColor: 'rgb(var(--color-border))' }}>
+            <div className="shrink-0 p-4 border-t border-slate-700/50 bg-black/10">
                 {isAuthenticated ? (
                     <button
                         onClick={() => {
@@ -141,38 +139,35 @@ export function DesktopSidebar() {
                             navigate(ROUTES.LOGIN)
                         }}
                         className={cn(
-                            'w-full flex items-center gap-3 rounded-lg transition-all duration-200 hover:opacity-80',
-                            isSidebarCollapsed ? 'justify-center p-3' : 'px-3 py-2.5'
+                            'w-full flex items-center gap-4 transition-all duration-300 rounded-xl hover:bg-red-500/10 text-red-400',
+                            isSidebarCollapsed ? 'justify-center p-4' : 'px-4 py-3.5'
                         )}
-                        style={{ color: 'rgb(var(--color-error))' }}
                     >
-                        <LogOut size={20} />
-                        {!isSidebarCollapsed && <span className="text-sm">Logout</span>}
+                        <LogOut size={18} strokeWidth={2} />
+                        {!isSidebarCollapsed && <span className="text-sm font-bold">Logout</span>}
                     </button>
                 ) : (
                     <button
                         onClick={() => navigate(ROUTES.LOGIN)}
                         className={cn(
-                            'w-full flex items-center gap-3 rounded-lg transition-all duration-200 hover:opacity-80 gradient-primary',
-                            isSidebarCollapsed ? 'justify-center p-3' : 'px-3 py-2.5'
+                            'w-full flex items-center gap-4 transition-all duration-300 premium-gradient text-white rounded-xl shadow-lg',
+                            isSidebarCollapsed ? 'justify-center p-4' : 'px-4 py-3.5'
                         )}
-                        style={{ color: 'white' }}
                     >
-                        <User size={20} />
-                        {!isSidebarCollapsed && <span className="text-sm font-medium">Sign In</span>}
+                        <User size={18} strokeWidth={2.5} />
+                        {!isSidebarCollapsed && <span className="text-sm font-black uppercase tracking-wider">Sign In</span>}
                     </button>
                 )}
 
                 <button
                     onClick={toggleSidebar}
                     className={cn(
-                        'w-full flex items-center gap-3 rounded-lg transition-all duration-200 mt-1',
-                        isSidebarCollapsed ? 'justify-center p-3' : 'px-3 py-2.5'
+                        'w-full flex items-center gap-4 transition-all duration-300 rounded-xl mt-2 text-slate-400 hover:bg-white/5 hover:text-white',
+                        isSidebarCollapsed ? 'justify-center p-4' : 'px-4 py-3.5'
                     )}
-                    style={{ color: 'rgb(var(--color-text-tertiary))' }}
                 >
-                    {isSidebarCollapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
-                    {!isSidebarCollapsed && <span className="text-sm">Collapse</span>}
+                    {isSidebarCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+                    {!isSidebarCollapsed && <span className="text-sm font-medium">Collapse</span>}
                 </button>
             </div>
         </aside>

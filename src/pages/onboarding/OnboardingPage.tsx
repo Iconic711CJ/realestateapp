@@ -29,74 +29,71 @@ export default function OnboardingPage() {
     const isLast = currentSlide === slides.length - 1
 
     return (
-        <div
-            className="min-h-screen flex flex-col items-center justify-between px-6 py-12"
-            style={{ background: 'rgb(var(--color-bg))' }}
-        >
-            {/* Skip button */}
-            <div className="w-full flex justify-end">
+        <div className="min-h-screen grid grid-rows-[auto_1fr_auto] p-10 max-w-xl mx-auto bg-[rgb(var(--color-bg))] overflow-hidden">
+            {/* Skip button - Elegant & Subtle */}
+            <div className="flex justify-end animate-fade-in">
                 <button
                     onClick={handleSkip}
-                    className="text-sm font-medium px-4 py-2 rounded-full transition-all duration-200"
-                    style={{ color: 'rgb(var(--color-text-secondary))' }}
+                    className="text-sm font-bold tracking-widest uppercase px-5 py-2.5 rounded-full border border-[rgb(var(--color-border))] text-[rgb(var(--color-text-tertiary))] hover:text-[rgb(var(--color-primary-light))] hover:border-[rgb(var(--color-primary-light))] transition-all duration-300"
                 >
                     Skip
                 </button>
             </div>
 
-            {/* Slide content */}
-            <div className="flex-1 flex flex-col items-center justify-center max-w-sm text-center animate-fade-in" key={currentSlide}>
-                {/* Icon circle */}
+            {/* Slide content - Centered & Spacious */}
+            <div className="flex flex-col items-center justify-center text-center animate-fade-in px-4" key={currentSlide}>
+                {/* Icon square - Refined with glow */}
                 <div
-                    className="w-32 h-32 rounded-full flex items-center justify-center mb-8 animate-scale-in"
+                    className="w-40 h-40 flex items-center justify-center mb-12 animate-scale-in rounded-3xl shadow-premium border border-white/20 relative group"
                     style={{ background: slide.gradient }}
                 >
-                    <Icon size={56} color="white" strokeWidth={1.5} />
+                    <div className="absolute inset-0 rounded-3xl bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <Icon size={72} color="white" strokeWidth={1} className="drop-shadow-lg" />
                 </div>
 
-                {/* Text */}
+                {/* Text - High-end typography */}
                 <h2
-                    className="text-2xl font-bold mb-3 animate-slide-up"
+                    className="text-4xl lg:text-5xl font-extrabold mb-6 animate-slide-up tracking-tight leading-tight"
                     style={{ color: 'rgb(var(--color-text))' }}
                 >
                     {slide.title}
                 </h2>
                 <p
-                    className="text-base leading-relaxed animate-slide-up"
+                    className="text-xl leading-relaxed animate-slide-up max-w-md mx-auto"
                     style={{ color: 'rgb(var(--color-text-secondary))', animationDelay: '100ms' }}
                 >
                     {slide.description}
                 </p>
             </div>
 
-            {/* Bottom: Dots + Button */}
-            <div className="w-full max-w-sm">
-                {/* Dots */}
-                <div className="flex items-center justify-center gap-2 mb-8">
+            {/* Bottom: Dots + Button - Refined controls */}
+            <div className="grid gap-10 animate-slide-up" style={{ animationDelay: '200ms' }}>
+                {/* Dots - Modern elongated pills */}
+                <div className="flex items-center justify-center gap-2.5">
                     {slides.map((_, i) => (
                         <button
                             key={i}
                             onClick={() => setCurrentSlide(i)}
-                            className="rounded-full transition-all duration-300"
+                            className="transition-all duration-500 rounded-full"
                             style={{
-                                width: i === currentSlide ? 24 : 8,
-                                height: 8,
+                                width: i === currentSlide ? 40 : 10,
+                                height: 10,
                                 background: i === currentSlide
                                     ? 'rgb(var(--color-primary))'
                                     : 'rgb(var(--color-border))',
+                                boxShadow: i === currentSlide ? '0 0 15px rgba(30, 58, 138, 0.3)' : 'none'
                             }}
                         />
                     ))}
                 </div>
 
-                {/* Action button */}
+                {/* Action button - Premium oversized */}
                 <button
                     onClick={handleNext}
-                    className="w-full py-4 rounded-2xl font-semibold text-white flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]"
-                    style={{ background: 'linear-gradient(135deg, rgb(var(--color-primary)), rgb(var(--color-secondary)))' }}
+                    className="w-full py-6 rounded-2xl font-black text-white flex items-center justify-center gap-3 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] premium-gradient shadow-premium group"
                 >
-                    {isLast ? 'Get Started' : 'Next'}
-                    <ChevronRight size={18} />
+                    <span className="text-lg tracking-[0.1em] uppercase">{isLast ? 'Enter Platform' : 'Continue'}</span>
+                    <ChevronRight size={22} className="group-hover:translate-x-1 transition-transform" strokeWidth={2.5} />
                 </button>
             </div>
         </div>

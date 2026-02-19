@@ -76,78 +76,104 @@ export default function SearchPage() {
     ]
 
     return (
-        <div className="flex flex-col gap-6 pb-20 animate-fade-in">
-            {/* Search Header */}
-            <div className="sticky top-16 z-20 bg-white/80 backdrop-blur-lg dark:bg-zinc-950/80 -mx-4 px-4 py-4 border-b border-zinc-100 dark:border-zinc-800">
-                <form onSubmit={handleSearchSubmit} className="flex gap-2">
-                    <div className="relative flex-1">
-                        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+        <div className="flex flex-col gap-10 pb-20 animate-fade-in px-2">
+            {/* Search Header - Cinematic Luxury */}
+            <div className="sticky top-[var(--header-height)] z-20 glass-premium -mx-2 px-6 py-8 rounded-[32px] shadow-premium border-white/40 mb-4">
+                <form onSubmit={handleSearchSubmit} className="flex flex-col md:flex-row gap-6">
+                    <div className="relative flex-1 group">
+                        <Search className="absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 group-focus-within:text-[rgb(var(--color-primary-light))] transition-colors" />
                         <input
                             type="text"
                             value={localQuery}
                             onChange={(e) => setLocalQuery(e.target.value)}
-                            placeholder="City, address or neighborhood..."
-                            className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2.5 pl-10 pr-4 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-zinc-800 dark:bg-zinc-900"
+                            placeholder="City, neighborhood or estate name..."
+                            className="w-full rounded-2xl border border-slate-200/50 bg-white/50 py-4.5 pl-14 pr-12 text-lg font-medium focus:border-[rgb(var(--color-primary-light))] focus:outline-none focus:ring-4 focus:ring-[rgb(var(--color-primary-light))]/5 transition-all"
                         />
                         {localQuery && (
                             <button
                                 type="button"
                                 onClick={() => { setLocalQuery(''); setFilters({ query: '' }) }}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                                className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full p-2 hover:bg-slate-100 transition-colors"
                             >
-                                <X className="h-3 w-3 text-zinc-500" />
+                                <X className="h-4 w-4 text-slate-500" />
                             </button>
                         )}
                     </div>
-                    <Button
-                        type="button"
-                        variant="outline"
-                        className="rounded-xl px-3"
-                        onClick={() => setFiltersOpen(!isFiltersOpen)}
-                    >
-                        <SlidersHorizontal className="h-4 w-4" />
-                    </Button>
+
+                    <div className="flex gap-3 h-[60px]">
+                        <button
+                            type="button"
+                            onClick={() => setFiltersOpen(!isFiltersOpen)}
+                            className="flex items-center gap-3 px-8 rounded-2xl border border-slate-200 bg-white font-black text-xs uppercase tracking-[0.2em] hover:bg-slate-50 transition-all shadow-sm"
+                        >
+                            <SlidersHorizontal className="h-4 w-4" />
+                            Filters
+                        </button>
+                        <button
+                            type="submit"
+                            className="flex items-center justify-center px-10 rounded-2xl premium-gradient text-white font-black text-xs uppercase tracking-[0.2em] shadow-lg shadow-blue-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                        >
+                            Find Properties
+                        </button>
+                    </div>
                 </form>
 
-                {/* Quick Filter Bubbles */}
-                <div className="mt-4 flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
-                    <Button
-                        variant={!filters.property_type ? 'default' : 'outline'}
-                        size="sm"
-                        className="rounded-full h-8 text-xs shrink-0"
+                {/* Quick Filter Bubbles - Refined Pills */}
+                <div className="mt-8 flex items-center gap-4 overflow-x-auto pb-4 scrollbar-hide no-scrollbar">
+                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 shrink-0">Browse:</span>
+                    <button
                         onClick={() => setFilters({ property_type: undefined })}
+                        className={cn(
+                            "px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest transition-all shrink-0 border",
+                            !filters.property_type
+                                ? "bg-[rgb(var(--color-primary))] text-white border-[rgb(var(--color-primary))] shadow-lg shadow-blue-500/20"
+                                : "bg-white text-slate-500 border-slate-200 hover:border-slate-400"
+                        )}
                     >
-                        All
-                    </Button>
+                        All Estates
+                    </button>
                     {propertyTypes.map((type) => (
-                        <Button
+                        <button
                             key={type.value}
-                            variant={filters.property_type === type.value ? 'default' : 'outline'}
-                            size="sm"
-                            className="rounded-full h-8 text-xs shrink-0"
                             onClick={() => setFilters({ property_type: type.value })}
+                            className={cn(
+                                "px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest transition-all shrink-0 border",
+                                filters.property_type === type.value
+                                    ? "bg-[rgb(var(--color-primary))] text-white border-[rgb(var(--color-primary))] shadow-lg shadow-blue-500/20"
+                                    : "bg-white text-slate-500 border-slate-200 hover:border-slate-400"
+                            )}
                         >
-                            {type.label}
-                        </Button>
+                            {type.label}s
+                        </button>
                     ))}
                 </div>
             </div>
 
-            {/* Results */}
-            <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between">
-                    <p className="text-sm font-medium text-zinc-500">
-                        {isLoading ? 'Searching...' : `${properties?.length || 0} properties found`}
-                    </p>
-                    <select
-                        className="bg-transparent text-xs font-semibold focus:outline-none cursor-pointer"
-                        value={filters.sort_by}
-                        onChange={(e) => setFilters({ sort_by: e.target.value as any })}
-                    >
-                        <option value="created_at">Sort: Newest</option>
-                        <option value="price_asc">Price: Low to High</option>
-                        <option value="price_desc">Price: High to Low</option>
-                    </select>
+            {/* Results Header */}
+            <div className="flex flex-col gap-8">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-100 dark:border-slate-900 pb-8">
+                    <div className="space-y-2">
+                        <div className="flex items-center gap-3">
+                            <div className="w-8 h-1 bg-[rgb(var(--color-primary-light))] rounded-full" />
+                            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[rgb(var(--color-primary-light))]">Search Results</span>
+                        </div>
+                        <h1 className="text-4xl font-extrabold tracking-tight">
+                            {isLoading ? 'Scanning Portfolio...' : `${properties?.length || 0} Exclusive Properties`}
+                        </h1>
+                    </div>
+
+                    <div className="flex items-center gap-4 bg-slate-100/50 dark:bg-slate-900/50 p-2 rounded-xl border border-slate-200/50">
+                        <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 pl-2">Arrange:</span>
+                        <select
+                            className="bg-transparent text-xs font-bold uppercase tracking-widest focus:outline-none cursor-pointer pr-4"
+                            value={filters.sort_by}
+                            onChange={(e) => setFilters({ sort_by: e.target.value as any })}
+                        >
+                            <option value="created_at">Newest Listings</option>
+                            <option value="price_asc">Price: Low to High</option>
+                            <option value="price_desc">Price: High to Low</option>
+                        </select>
+                    </div>
                 </div>
 
                 <PropertyGrid

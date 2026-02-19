@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
-import { Building2, TrendingUp, MapPin, Clock, ArrowRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
+import { Building2, TrendingUp, MapPin, Clock, ArrowRight, ChevronRight } from 'lucide-react'
+import { ROUTES } from '@/lib/constants'
+import { useIsMobile } from '@/hooks/useIsMobile'
 import { supabase } from '@/lib/supabase'
 import { PropertyGrid } from '@/components/property/PropertyGrid'
 import { Button } from '@/components/ui/button'
@@ -8,6 +10,8 @@ import { useAuthStore } from '@/stores/authStore'
 import type { PropertySearchResult } from '@/types/property'
 
 export default function HomePage() {
+    const navigate = useNavigate()
+    const isMobile = useIsMobile()
     const { savedPropertyIds, toggleSave } = useAuthStore()
 
     // Fetch Featured Properties
@@ -43,99 +47,112 @@ export default function HomePage() {
     })
 
     return (
-        <div className="grid gap-y-16 pb-20 animate-fade-in content-start">
-            {/* Hero Search */}
-            <section className="relative overflow-hidden rounded-[2.5rem] bg-indigo-600 px-6 py-20 text-center text-white shadow-2xl flex flex-col items-center justify-center min-h-[400px]">
-                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&q=80')] opacity-30 bg-cover bg-center mix-blend-overlay" />
-                <div className="relative z-10 mx-auto max-w-3xl space-y-8 animate-slide-up">
-                    <div className="space-y-4">
-                        <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl text-shadow-sm">
-                            Find Your <span className="text-indigo-200">Dream Home</span>
-                        </h1>
-                        <p className="mx-auto max-w-xl text-lg text-indigo-50 text-shadow-xs">
-                            Discover thousands of hand-picked properties for sale and rent in your favorite neighborhoods.
-                        </p>
-                    </div>
-
-                    <div className="mx-auto grid grid-cols-[auto_1fr_auto] max-w-xl items-center gap-2 rounded-2xl bg-white/95 p-2 text-zinc-900 shadow-2xl backdrop-blur-md focus-within:ring-4 focus-within:ring-indigo-300 transition-all duration-300">
-                        <MapPin className="ml-3 h-5 w-5 text-zinc-400" />
-                        <input
-                            type="text"
-                            placeholder="Search by city, neighborhood..."
-                            className="w-full border-none bg-transparent px-2 py-3 text-base focus:outline-none"
-                        />
-                        <Button className="rounded-xl px-8 h-12 text-base font-bold shadow-lg gradient-primary">Search</Button>
-                    </div>
+        <div className="space-y-16 lg:space-y-24 pb-20 animate-fade-in">
+            {/* Cinematic Hero Section */}
+            <section className="relative h-[65dvh] min-h-[500px] flex items-center justify-center overflow-hidden rounded-[40px] shadow-premium">
+                {/* Background with overlay */}
+                <div className="absolute inset-0 z-0">
+                    <img
+                        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=2000"
+                        alt="Modern Mansion"
+                        className="w-full h-full object-cover scale-105 animate-pulse-slow font-inter"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[rgb(var(--color-primary-dark))]/90 via-[rgb(var(--color-primary-dark))]/60 to-transparent" />
                 </div>
-            </section>
 
-            {/* Quick Stats */}
-            <section className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:gap-8 max-w-7xl mx-auto w-full px-4">
-                {[
-                    { icon: Building2, label: 'Properties', value: '2,500+', color: 'indigo' },
-                    { icon: TrendingUp, label: 'Active Listings', value: '1,800+', color: 'emerald' },
-                    { icon: MapPin, label: 'Cities', value: '50+', color: 'amber' },
-                    { icon: Clock, label: 'This Week', value: '120 New', color: 'rose' },
-                ].map(({ icon: Icon, label, value, color }) => (
-                    <div
-                        key={label}
-                        className="group flex flex-col items-center rounded-3xl border border-zinc-100 bg-white/50 p-8 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 dark:border-zinc-800 dark:bg-zinc-950/50 backdrop-blur-sm"
-                    >
-                        <div className={`mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-${color}-100 text-${color}-600 dark:bg-${color}-900/20 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}>
-                            <Icon size={28} />
+                {/* Content */}
+                <div className="relative z-10 w-full px-10 lg:px-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div className="space-y-8">
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-premium border-white/20">
+                            <span className="w-2 h-2 rounded-full bg-[rgb(var(--color-success))] animate-pulse" />
+                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[rgb(var(--color-primary-dark))]">Elite Properties Only</span>
                         </div>
-                        <p className="text-2xl font-black text-zinc-900 dark:text-zinc-50 tracking-tight">{value}</p>
-                        <p className="text-sm font-semibold text-zinc-500 uppercase tracking-wider">{label}</p>
+                        <h1 className="text-5xl lg:text-7xl font-extrabold text-white tracking-tightest leading-tight">
+                            Find Your <br />
+                            <span className="text-[rgb(var(--color-accent))] premium-text-glow">Dream Estate</span>
+                        </h1>
+                        <p className="text-xl text-slate-200 max-w-lg leading-relaxed font-medium">
+                            Experience the pinnacle of luxury living with our curated selection of exclusive properties.
+                        </p>
+                        <div className="flex flex-wrap gap-4 pt-4">
+                            <button
+                                onClick={() => navigate(ROUTES.SEARCH)}
+                                className="px-8 py-4 rounded-2xl bg-white text-[rgb(var(--color-primary-dark))] font-black tracking-wider uppercase text-sm shadow-xl hover:scale-[1.05] transition-all duration-300"
+                            >
+                                Start Exploring
+                            </button>
+                            <button
+                                onClick={() => navigate(ROUTES.REGISTER)}
+                                className="px-8 py-4 rounded-2xl glass-premium text-white font-black tracking-wider uppercase text-sm border-white/30 hover:bg-white/20 transition-all duration-300"
+                            >
+                                List Property
+                            </button>
+                        </div>
                     </div>
-                ))}
+
+                    {/* Quick Stats Overlay (Desktop) */}
+                    {!isMobile && (
+                        <div className="grid grid-cols-2 gap-6 animate-scale-in" style={{ animationDelay: '200ms' }}>
+                            {[
+                                { label: 'Active Listings', value: '1.2k+' },
+                                { label: 'Verified Sellers', value: '850+' },
+                                { label: 'Avg. Value', value: '$4.5M' },
+                                { label: 'Support', value: '24/7' },
+                            ].map((stat, idx) => (
+                                <div key={idx} className="glass-premium p-8 rounded-[32px] border-white/10 shadow-premium group hover:bg-white/20 transition-all duration-500">
+                                    <div className="text-3xl font-extrabold text-white mb-1 group-hover:scale-110 transition-transform origin-left">{stat.value}</div>
+                                    <div className="text-xs font-black uppercase tracking-widest text-slate-300">{stat.label}</div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
             </section>
 
-            {/* Featured Properties */}
-            <section className="max-w-7xl mx-auto w-full px-4 space-y-8">
-                <div className="flex items-end justify-between border-b border-zinc-100 dark:border-zinc-800 pb-6">
-                    <div className="space-y-2">
-                        <div className="h-1 w-12 bg-indigo-600 rounded-full" />
-                        <h2 className="text-3xl font-black text-zinc-900 dark:text-zinc-50 tracking-tight">Featured Properties</h2>
-                        <p className="text-zinc-500 font-medium font-inter">Hand-picked premium listings for you</p>
+            {/* Featured Section Header */}
+            <section className="px-2">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div className="space-y-4">
+                        <div className="flex items-center gap-3">
+                            <div className="w-12 h-1.5 bg-[rgb(var(--color-primary-light))] rounded-full" />
+                            <span className="text-xs font-black uppercase tracking-[0.3em] text-[rgb(var(--color-primary-light))]">Exclusive Selection</span>
+                        </div>
+                        <h2 className="text-4xl lg:text-5xl font-extrabold tracking-tighter">Featured Collection</h2>
                     </div>
-                    <Button variant="ghost" className="hover:bg-indigo-50 dark:hover:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 font-bold group" asChild>
-                        <Link to="/search?featured=true" className="flex items-center gap-2">
-                            See All <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        </Link>
-                    </Button>
+                    <Link to="/search?featured=true" className="group flex items-center gap-3 text-sm font-black uppercase tracking-widest text-[rgb(var(--color-text-secondary))] hover:text-[rgb(var(--color-primary-light))] transition-colors">
+                        View Catalogue <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                    </Link>
                 </div>
-                <div className="grid">
-                    <PropertyGrid
-                        properties={featuredProperties || []}
-                        isLoading={isLoadingFeatured}
-                        savedIds={savedPropertyIds}
-                        onToggleSave={toggleSave}
-                    />
-                </div>
+
+                <PropertyGrid
+                    properties={featuredProperties || []}
+                    isLoading={isLoadingFeatured}
+                    savedIds={savedPropertyIds}
+                    onToggleSave={toggleSave}
+                />
             </section>
 
-            {/* Recently Added */}
-            <section className="max-w-7xl mx-auto w-full px-4 space-y-8">
-                <div className="flex items-end justify-between border-b border-zinc-100 dark:border-zinc-800 pb-6">
-                    <div className="space-y-2">
-                        <div className="h-1 w-12 bg-emerald-500 rounded-full" />
-                        <h2 className="text-3xl font-black text-zinc-900 dark:text-zinc-50 tracking-tight">Recently Added</h2>
-                        <p className="text-zinc-500 font-medium font-inter">The latest listings added to the platform</p>
+            {/* Recently Added Section Header */}
+            <section className="px-2 pb-24">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div className="space-y-4">
+                        <div className="flex items-center gap-3">
+                            <div className="w-12 h-1.5 bg-slate-300 rounded-full" />
+                            <span className="text-xs font-black uppercase tracking-[0.3em] text-slate-400">Newly Admitted</span>
+                        </div>
+                        <h2 className="text-4xl lg:text-5xl font-extrabold tracking-tighter">Latest Additions</h2>
                     </div>
-                    <Button variant="ghost" className="hover:bg-emerald-50 dark:hover:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 font-bold group" asChild>
-                        <Link to="/search" className="flex items-center gap-2">
-                            Explore More <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        </Link>
-                    </Button>
+                    <Link to="/search" className="group flex items-center gap-3 text-sm font-black uppercase tracking-widest text-[rgb(var(--color-text-secondary))] hover:text-[rgb(var(--color-primary-light))] transition-colors">
+                        Explore All <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                    </Link>
                 </div>
-                <div className="grid">
-                    <PropertyGrid
-                        properties={recentProperties || []}
-                        isLoading={isLoadingRecent}
-                        savedIds={savedPropertyIds}
-                        onToggleSave={toggleSave}
-                    />
-                </div>
+
+                <PropertyGrid
+                    properties={recentProperties || []}
+                    isLoading={isLoadingRecent}
+                    savedIds={savedPropertyIds}
+                    onToggleSave={toggleSave}
+                />
             </section>
         </div>
     )
